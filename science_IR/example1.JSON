@@ -1,0 +1,28 @@
+{
+  "ir_version": "0.1",
+  "source": {"producer": "Marta by hand", "declaration": "example1.lean"},
+  "context": [
+    {"name": "a", "type": "Nat"},
+    {"name": "b", "type": "Nat"}
+  ],
+  "nodes": [
+    {"id": "n0", "kind": "hypothesis", "text": "h : a ≤ b"},
+    {"id": "n1", "kind": "lemma",
+     "text": "∀ (n : Nat), n < n.succ",
+     "lean": {"name": "Nat.lt_succ_self"}},
+    {"id": "n2", "kind": "lemma",
+     "text": "∀ {n m k : Nat}, n ≤ m → m < k → n < k",
+     "lean": {"name": "Nat.lt_of_le_of_lt"}},
+    {"id": "n3", "kind": "have", "text": "h1 : b < b + 1",
+     "justification": {"kind": "term"}},
+    {"id": "n4", "kind": "goal", "text": "a < b + 1",
+     "justification": {"kind": "term"}}
+  ],
+  "edges": [
+    {"src": "n3", "dst": "n1", "kind": "uses"},
+    {"src": "n4", "dst": "n0", "kind": "uses"},
+    {"src": "n4", "dst": "n2", "kind": "uses"},
+    {"src": "n4", "dst": "n3", "kind": "uses"}
+  ]
+}
+
