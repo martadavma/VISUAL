@@ -1,0 +1,5 @@
+name = "claimgraph"
+defaultTargets = ["ClaimGraph"]
+
+[[lean_lib]]
+name = "ClaimGraph"
