@@ -25,8 +25,8 @@ Not misleading (planned) | Does the diagram lead readers to false inferences eve
 
 <h2>Roadmap</h2>
 <ul>
-<li>[ ] Define the claim-graph format (JSON)</li>
-<li>[ ] Lean-to-claim-graph extractor (dependency level, then step level)</li>
+<li>[X] Define the claim-graph format (JSON)</li>
+<li>[X] Lean-to-claim-graph extractor (dependency level, then step level)</li>
 <li>[ ] Image-to-claim-graph parser</li>
 <li>[ ] Matcher with Lean-based equivalence checks</li>
 <li>[ ] Coverage, soundness, and round-trip metrics</li>
