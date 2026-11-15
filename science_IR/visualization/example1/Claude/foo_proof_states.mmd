@@ -1,0 +1,7 @@
+flowchart TD
+    S0["context: a b : Nat, h : a ≤ b<br/>⊢ a < b + 1"]
+    S1["context: a b : Nat, h : a ≤ b, h1 : b < b + 1<br/>⊢ a < b + 1"]
+    S2["no goals"]
+
+    S0 -->|"have h1 : b < b + 1 := Nat.lt_succ_self b"| S1
+    S1 -->|"exact Nat.lt_of_le_of_lt h h1"| S2

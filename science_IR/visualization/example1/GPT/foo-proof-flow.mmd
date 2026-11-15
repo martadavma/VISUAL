@@ -1,0 +1,24 @@
+flowchart TD
+    Goal["Goal: prove a < b + 1"]
+    Hyp["Hypothesis h: a ≤ b"]
+    Succ["Nat.lt_succ_self b"]
+    H1["have h1: b < b + 1"]
+    Trans["Nat.lt_of_le_of_lt h h1"]
+    Done["Conclusion: a < b + 1"]
+
+    Goal --> Hyp
+    Goal --> Succ
+    Succ --> H1
+    Hyp --> Trans
+    H1 --> Trans
+    Trans --> Done
+
+    classDef goal fill:#e8f1fb,stroke:#17365d,stroke-width:2px,color:#0b2341;
+    classDef fact fill:#d9f3ec,stroke:#177a68,stroke-width:2px,color:#0b3d35;
+    classDef rule fill:#fff0bf,stroke:#c18a00,stroke-width:2px,color:#4b3500;
+    classDef result fill:#d8f0dc,stroke:#2d7d46,stroke-width:3px,color:#173f25;
+
+    class Goal goal;
+    class Hyp,H1 fact;
+    class Succ,Trans rule;
+    class Done result;

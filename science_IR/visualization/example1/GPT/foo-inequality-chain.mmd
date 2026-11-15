@@ -1,0 +1,13 @@
+flowchart LR
+    A["a"] -->|"h: a ≤ b"| B["b"]
+    B -->|"h1: b < b + 1"| C["b + 1"]
+    A ==>|"≤ followed by < gives <"| C
+
+    R1["Nat.lt_succ_self b"] -. "constructs h1" .-> B
+    R2["Nat.lt_of_le_of_lt h h1"] -. "combines both comparisons" .-> C
+
+    classDef number fill:#e8f1fb,stroke:#17365d,stroke-width:2px,color:#0b2341;
+    classDef lemma fill:#fff0bf,stroke:#c18a00,stroke-width:2px,color:#4b3500;
+
+    class A,B,C number;
+    class R1,R2 lemma;

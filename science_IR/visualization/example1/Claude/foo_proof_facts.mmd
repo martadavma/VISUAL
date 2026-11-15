@@ -1,0 +1,16 @@
+flowchart TD
+    h["h : a ≤ b<br/>(hypothesis)"]
+    lt["Nat.lt_succ_self b"]
+    h1["h1 : b < b + 1"]
+    lem["Nat.lt_of_le_of_lt<br/>n ≤ m → m < k → n < k"]
+    goal["a < b + 1<br/>(goal)"]
+
+    lt -->|"have h1"| h1
+    h -->|"n ≤ m"| lem
+    h1 -->|"m < k"| lem
+    lem -->|"exact"| goal
+
+    classDef given fill:#e8f0fe,stroke:#4a6fa5
+    classDef target fill:#e6f4ea,stroke:#3b8a5a
+    class h,lt given
+    class goal target
