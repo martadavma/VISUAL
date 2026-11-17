@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1",
+  "nodes": [
+    {"id": "A", "kind": "UNKNOWN", "statement": "a"},
+    {"id": "B", "kind": "UNKNOWN", "statement": "b"},
+    {"id": "C", "kind": "UNKNOWN", "statement": "b + 1"},
+    {"id": "R1", "kind": "UNKNOWN", "statement": "Nat.lt_succ_self b"},
+    {"id": "R2", "kind": "UNKNOWN", "statement": "Nat.lt_of_le_of_lt h h1"},
+    {"id": "e0", "kind": "hypothesis", "statement": "h: a ≤ b"},
+    {"id": "e1", "kind": "have", "statement": "h1: b < b + 1"},
+    {"id": "e2", "kind": "UNKNOWN", "statement": "≤ followed by < gives <"},
+    {"id": "e3", "kind": "UNKNOWN", "statement": "constructs h1"},
+    {"id": "e4", "kind": "UNKNOWN", "statement": "combines both comparisons"},
+    {"id": "Goal", "kind": "goal", "statement": "prove a < b + 1"},
+    {"id": "Done", "kind": "UNKNOWN", "statement": "a < b + 1"}
+  ],
+  "edges": [
+    {"from": "A", "to": "e0", "kind": "UNKNOWN"},
+    {"from": "e0", "to": "B", "kind": "UNKNOWN"},
+    {"from": "B", "to": "e1", "kind": "UNKNOWN"},
+    {"from": "e1", "to": "C", "kind": "UNKNOWN"},
+    {"from": "A", "to": "e2", "kind": "UNKNOWN"},
+    {"from": "e2", "to": "C", "kind": "UNKNOWN"},
+    {"from": "R1", "to": "e3", "kind": "UNKNOWN"},
+    {"from": "e3", "to": "B", "kind": "UNKNOWN"},
+    {"from": "R2", "to": "e4", "kind": "UNKNOWN"},
+    {"from": "e4", "to": "C", "kind": "UNKNOWN"},
+    {"from": "Goal", "to": "e0", "kind": "UNKNOWN"},
+    {"from": "Goal", "to": "R1", "kind": "UNKNOWN"},
+    {"from": "R1", "to": "e1", "kind": "UNKNOWN"},
+    {"from": "e0", "to": "R2", "kind": "UNKNOWN"},
+    {"from": "e1", "to": "R2", "kind": "UNKNOWN"},
+    {"from": "R2", "to": "Done", "kind": "UNKNOWN"}
+  ]
+}

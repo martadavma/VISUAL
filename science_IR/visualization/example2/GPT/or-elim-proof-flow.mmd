@@ -1,0 +1,35 @@
+flowchart TD
+    Goal["Goal: prove r"]
+    H["h : p ∨ q"]
+    Split{"cases h"}
+
+    Left["Case Or.inl hp<br/>hp : p"]
+    Right["Case Or.inr hq<br/>hq : q"]
+
+    HPR["hpr : p → r"]
+    HQR["hqr : q → r"]
+
+    ApplyP["hpr hp : r"]
+    ApplyQ["hqr hq : r"]
+    Done["Conclusion: r"]
+
+    Goal --> H
+    H --> Split
+    Split -->|"left disjunct"| Left
+    Split -->|"right disjunct"| Right
+    HPR --> ApplyP
+    Left --> ApplyP
+    HQR --> ApplyQ
+    Right --> ApplyQ
+    ApplyP --> Done
+    ApplyQ --> Done
+
+    classDef goal fill:#e8f1fb,stroke:#17365d,stroke-width:2px,color:#0b2341;
+    classDef hypothesis fill:#d9f3ec,stroke:#177a68,stroke-width:2px,color:#0b3d35;
+    classDef split fill:#fff0bf,stroke:#c18a00,stroke-width:2px,color:#4b3500;
+    classDef result fill:#d8f0dc,stroke:#2d7d46,stroke-width:3px,color:#173f25;
+
+    class Goal goal;
+    class H,Left,Right,HPR,HQR hypothesis;
+    class Split split;
+    class ApplyP,ApplyQ,Done result;
