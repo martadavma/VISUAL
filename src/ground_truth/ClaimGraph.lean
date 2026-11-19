@@ -143,7 +143,8 @@ def justOf (e : Expr) : MetaM Json := do
   else
     return obj [("kind", "term")]
 
-/-! ## The walk -/
+/-! ## The walk
+    Walk though the body until goal is reached -/
 
 mutual
 
