@@ -1,6 +1,6 @@
 {
   "ir_version": "0.1",
-  "source": {"producer": "Marta by hand", "declaration": "example2.lean"},
+  "source": {"producer": "Marta by hand", "declaration": "or_elim_example"},
   "context": [
     {"name": "p", "type": "Prop"},
     {"name": "q", "type": "Prop"},
@@ -10,27 +10,23 @@
     {"id": "n0", "kind": "hypothesis", "text": "h : p ∨ q"},
     {"id": "n1", "kind": "hypothesis", "text": "hpr : p → r"},
     {"id": "n2", "kind": "hypothesis", "text": "hqr : q → r"},
-    {"id": "n3", "kind": "case_split", "text": "p ∨ q",
-     "lean": {"tactic": "cases", "scrutinee": "h"}},
-    {"id": "n4", "kind": "case", "text": "p",
-     "lean": {"ctor": "Or.inl"},
-     "justification": {"kind": "term"}},
+    {"id": "n3", "kind": "case_split", "text": "p ∨ q", "lean": {"tactic": "cases", "scrutinee": "h"}},
+    {"id": "n4", "kind": "case", "text": "p", "lean": {"ctor": "Or.inl"}, "justification": {"kind": "term"}},
     {"id": "n5", "kind": "hypothesis", "text": "hp : p", "scope": "n4"},
-    {"id": "n6", "kind": "case", "text": "q",
-     "lean": {"ctor": "Or.inr"},
-     "justification": {"kind": "term"}},
+    {"id": "n6", "kind": "case", "text": "q", "lean": {"ctor": "Or.inr"}, "justification": {"kind": "term"}},
     {"id": "n7", "kind": "hypothesis", "text": "hq : q", "scope": "n6"},
-    {"id": "n8", "kind": "goal", "text": "r",
-     "justification": {"kind": "tactic", "name": "cases"}}
+    {"id": "n8", "kind": "goal", "text": "r", "justification": {"kind": "tactic", "name": "cases"}}
   ],
   "edges": [
-    {"src": "n3", "dst": "n0", "kind": "uses"},
-    {"src": "n4", "dst": "n1", "kind": "uses"},
+    {"src": "n3", "dst": "n0", "kind": "uses", "role": "scrutinee"},
+    {"src": "n4", "dst": "n1", "kind": "uses", "role": "rule"},
     {"src": "n4", "dst": "n3", "kind": "case_of"},
-    {"src": "n4", "dst": "n5", "kind": "uses"},
-    {"src": "n6", "dst": "n2", "kind": "uses"},
+    {"src": "n4", "dst": "n5", "kind": "uses", "role": "premise", "arg": 0, "of": "n1"},
+    {"src": "n6", "dst": "n2", "kind": "uses", "role": "rule"},
     {"src": "n6", "dst": "n3", "kind": "case_of"},
-    {"src": "n6", "dst": "n7", "kind": "uses"},
-    {"src": "n8", "dst": "n3", "kind": "uses"}
+    {"src": "n6", "dst": "n7", "kind": "uses", "role": "premise", "arg": 0, "of": "n2"},
+    {"src": "n8", "dst": "n3", "kind": "uses"},
+    {"src": "n8", "dst": "n4", "kind": "closes"},
+    {"src": "n8", "dst": "n6", "kind": "closes"}
   ]
 }

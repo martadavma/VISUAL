@@ -1,31 +1,516 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claim graph IR",
+  "description": "Claim graph of a Lean proof, produced by the Lean extractor or the image parser. A field may be (1) a real value, (2) absent = the producer makes no claim about it, or (3) the string \"UNKNOWN\" = the producer saw that something is there but could not determine it. Only the image parser may emit UNKNOWN; the lean-extractor profile below forbids it. \"UNKNOWN\" is a reserved word and cannot be used as statement text.",
   "type": "object",
-  "required": ["schema_version", "nodes", "edges"],
+  "required": [
+    "ir_version",
+    "source",
+    "nodes",
+    "edges"
+  ],
+  "additionalProperties": false,
   "properties": {
-    "schema_version": { "const": "0.1" },
+    "ir_version": {
+      "const": "0.2"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "context": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contextEntry"
+      }
+    },
     "nodes": {
       "type": "array",
       "items": {
-        "type": "object",
-        "required": ["id", "kind", "statement"],
-        "properties": {
-          "id": { "type": "string" },
-          "kind": { "enum": ["hypothesis", "lemma", "have", "case_split", "goal"] },
-          "statement": { "type": "string" }
-        }
+        "$ref": "#/$defs/node"
       }
     },
     "edges": {
       "type": "array",
       "items": {
-        "type": "object",
-        "required": ["from", "to", "kind"],
+        "$ref": "#/$defs/edge"
+      }
+    }
+  },
+  "if": {
+    "required": [
+      "source"
+    ],
+    "properties": {
+      "source": {
+        "required": [
+          "producer"
+        ],
         "properties": {
-          "from": { "type": "string" },
-          "to": { "type": "string" },
-          "kind": { "enum": ["uses", "case_of", "derives_from"] }
+          "producer": {
+            "const": "lean-extractor"
+          }
         }
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "context"
+    ],
+    "properties": {
+      "nodes": {
+        "items": {
+          "$ref": "#/$defs/leanNode"
+        }
+      },
+      "edges": {
+        "items": {
+          "$ref": "#/$defs/leanEdge"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Unknown": {
+      "const": "UNKNOWN"
+    },
+    "nodeId": {
+      "type": "string",
+      "pattern": "^n[0-9]+$"
+    },
+    "nodeKind": {
+      "enum": [
+        "hypothesis",
+        "lemma",
+        "have",
+        "case_split",
+        "case",
+        "goal"
+      ]
+    },
+    "edgeKind": {
+      "enum": [
+        "uses",
+        "case_of",
+        "closes"
+      ]
+    },
+    "role": {
+      "enum": [
+        "rule",
+        "premise",
+        "scrutinee"
+      ]
+    },
+    "justKind": {
+      "enum": [
+        "term",
+        "tactic"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "producer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "producer": {
+          "enum": [
+            "lean-extractor",
+            "image-parser"
+          ]
+        },
+        "declaration": {
+          "type": "string"
+        },
+        "artifact": {
+          "type": "string"
+        },
+        "parser": {
+          "type": "string"
+        }
+      }
+    },
+    "contextEntry": {
+      "type": "object",
+      "required": [
+        "name",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      }
+    },
+    "lean": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "tactic": {
+          "type": "string"
+        },
+        "scrutinee": {
+          "type": "string"
+        },
+        "ctor": {
+          "type": "string"
+        }
+      }
+    },
+    "justification": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/justKind"
+            },
+            {
+              "$ref": "#/$defs/Unknown"
+            }
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "if": {
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "const": "tactic"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nodeKind"
+            },
+            {
+              "$ref": "#/$defs/Unknown"
+            }
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lean": {
+          "$ref": "#/$defs/lean"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nodeId"
+            },
+            {
+              "$ref": "#/$defs/Unknown"
+            }
+          ]
+        },
+        "justification": {
+          "$ref": "#/$defs/justification"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "hypothesis",
+                  "lemma",
+                  "case_split"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "justification": false
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "lemma",
+                  "have",
+                  "case_split",
+                  "case",
+                  "goal"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": false
+            }
+          }
+        }
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "src",
+        "dst",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "dst": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/edgeKind"
+            },
+            {
+              "$ref": "#/$defs/Unknown"
+            }
+          ]
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "$ref": "#/$defs/Unknown"
+            }
+          ]
+        },
+        "arg": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "$ref": "#/$defs/Unknown"
+            }
+          ]
+        },
+        "of": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nodeId"
+            },
+            {
+              "$ref": "#/$defs/Unknown"
+            }
+          ]
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      },
+      "dependentRequired": {
+        "arg": [
+          "role"
+        ],
+        "of": [
+          "role"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "case_of",
+                  "closes"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "role": false,
+              "arg": false,
+              "of": false
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "role"
+            ],
+            "properties": {
+              "role": {
+                "const": "premise"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "of"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "role"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "rule",
+                  "scrutinee"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "arg": false,
+              "of": false
+            }
+          }
+        }
+      ]
+    },
+    "leanNode": {
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/nodeKind"
+        },
+        "text": {
+          "not": {
+            "$ref": "#/$defs/Unknown"
+          }
+        },
+        "scope": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "justification": {
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/justKind"
+            }
+          }
+        },
+        "confidence": false
+      }
+    },
+    "leanEdge": {
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/edgeKind"
+        },
+        "role": {
+          "$ref": "#/$defs/role"
+        },
+        "arg": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "of": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "confidence": false
+      },
+      "if": {
+        "required": [
+          "role"
+        ],
+        "properties": {
+          "role": {
+            "const": "premise"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "arg"
+        ]
       }
     }
   }
