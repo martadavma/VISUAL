@@ -1,3 +1,19 @@
+-- ADDED for standalone compilation: use only Lean's bundled libraries and tactics.
+import Lean
+
+-- ADDED provenance: target proof from 08-Logic.lean:1003.
+
+-- ADDED for standalone compilation: avoid collisions with existing Lean library declarations; target names gain the prefix Standalone.
+namespace Standalone
+
+-- ADDED for standalone compilation: resolve the source short names of standard Nat and Bool library declarations.
+open Nat Bool
+
+-- ADDED for standalone compilation: inline dependency ex_falso_quodlibet; copied/adapted from Logic.lean or UsingLean.lean.
+theorem ex_falso_quodlibet (a : Prop) (h : False) : a := by
+  cases h
+
+-- ADDED marker: the requested source theorem follows.
 theorem not_true_is_false (b : Bool) (h : b ≠ true) : b = false := by
   cases b with
   | false => rfl
@@ -6,3 +22,7 @@ theorem not_true_is_false (b : Bool) (h : b ≠ true) : b = false := by
     apply ex_falso_quodlibet
     apply h
     rfl
+
+-- ADDED for standalone compilation: close the standalone namespace.
+end Standalone
+

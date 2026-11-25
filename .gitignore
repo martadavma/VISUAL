@@ -16,6 +16,8 @@ venv/
 .DS_Store
 ._*
 science_IR/.DS_Store
+benchmarks/.DS_Store
+
 
 # Local environment settings
 .env
